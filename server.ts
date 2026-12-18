@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import helmet from 'helmet';
 import path from 'path';
@@ -16,10 +17,11 @@ import { OperationsController } from './src/server/controllers/OperationsControl
 import { PlatformController } from './src/server/controllers/PlatformController.ts';
 import { EventsController } from './src/server/controllers/EventsController.ts';
 import { CareerExplorerController } from './src/server/controllers/CareerExplorerController.ts';
+import { getPrisma } from './src/server/db.ts';
 
 async function startServer() {
   const app = express();
-  app.use(helmet());
+  app.use(helmet({ contentSecurityPolicy: false }));
   const PORT = Number(process.env.PORT) || 3000;
 
   // Enable JSON body parser
@@ -39,9 +41,15 @@ async function startServer() {
   });
 
   // API Routes
-  app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', database: 'Prisma/MySQL' });
-  });
+  app.get('/api/health', async (_req, res) => {
+  try {
+    await getPrisma().$queryRaw`SELECT 1`;
+    res.json({ status: 'ok', database: 'connected' });
+  } catch (err) {
+    console.error('Database health check failed:', err);
+    res.status(503).json({ status: 'error', database: 'disconnected' });
+  }
+});
 
   // Staff and Admin routes
   app.post('/api/staff/login', StaffController.login);

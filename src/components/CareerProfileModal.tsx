@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   X, Shield, Briefcase, Award, CheckCircle2, ArrowRight, Download, MessageSquare, 
   Bookmark, Globe, Cpu, Sparkles, TrendingUp, DollarSign, Layers, BookOpen, Clock, 
-  Users, Building2, Send, ExternalLink, Star, FileText, Check, AlertCircle, RefreshCw 
+  Users, Bot, Building2, Send, ExternalLink, Star, FileText, Check, AlertCircle, RefreshCw 
 } from 'lucide-react';
 
 interface CareerProfileModalProps {
